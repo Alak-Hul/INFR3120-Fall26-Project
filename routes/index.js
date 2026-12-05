@@ -1,10 +1,18 @@
-
-/* GET home page. */
 let express = require('express');
 let router = express.Router();
 let mongoose = require('mongoose');
+let passport = require('passport');
 
 let movie = require('../models/movie');
+let User = require('../models/user');
+
+// Guard middleware for protected routes
+function requireAuth(req, res, next) {
+  if (!req.isAuthenticated()) {
+    return res.redirect('/login');
+  }
+  next();
+}
 
 // GET Login page
 router.get('/login', (req, res) => {
@@ -29,7 +37,7 @@ router.post('/login', (req, res, next) => {
     }
     req.login(user, (err) => {
       if (err) return next(err);
-      return res.redirect('/movies'); // change to your main movie list route
+      return res.redirect('/');
     });
   })(req, res, next);
 });
@@ -63,75 +71,91 @@ router.post('/register', (req, res) => {
       return res.redirect('/register');
     }
     return passport.authenticate('local')(req, res, () => {
-      res.redirect('movies/list');
+      res.redirect('/');
     });
   });
 });
 
-/* Read Operation */
-router.get('/',async(req,res,next) => {
-    try{
-        let dbQuery = {};
-
-        if (req.query.searchQuery) {
-            dbQuery = { 
-                title: { $regex: req.query.searchQuery, $options: 'i' } 
-            };
-        }
-
-
-        const MovieList = await movie.find(dbQuery);
-        res.render('movies/list',{
-            title:'Movies',
-            MovieList:MovieList
-        })
-    }
-    catch(err){
-        console.log(err);
-        res.render('movies/list',{
-            error:'Error on Server'
-        })
-    }
-})
-/* Create Operation */
-/* Get Operation */
-router.get('/add', async(req,res,next)=>{
-    try{
-        res.render('movies/add',{
-            title:'Add movie'
-        });
-    }
-    catch(err){
-        console.error(err);
-        res.render('movies/list',{
-            error:'Error on Server'
-        })
-    }
-})
-/* Post operation */
-router.post('/add', async(req,res,next)=>{
-    try{
-        let newMovie = movie({
-            "title":req.body.title,
-            "director":req.body.director,
-            "releaseYear":req.body.releaseYear,
-            "description":req.body.description
-        });
-        movie.create(newMovie).then(()=>{
-            res.redirect('/')
-        });
-    }
-    catch(err){
-        console.error(err);
-        res.render('movies/add',{
-            error:'Error on Server'
-        })
-    }
+// GET Logout
+router.get('/logout', (req, res, next) => {
+  req.logout((err) => {
+    if (err) return next(err);
+    res.redirect('/');
+  });
 });
+
+/* Read Operation */
+router.get('/', async (req, res, next) => {
+  try {
+    let dbQuery = {};
+
+    if (req.query.searchQuery) {
+      dbQuery.title = { $regex: req.query.searchQuery, $options: 'i' };
+    }
+
+    if (req.user) dbQuery.userId = req.user._id;
+
+    const MovieList = await movie.find(dbQuery);
+    res.render('movies/list', {
+      title: 'Movies',
+      MovieList: MovieList,
+      displayName: req.user ? req.user.displayName : ''
+    });
+  } catch (err) {
+    console.log(err);
+    res.render('movies/list', {
+      title: 'Movies',
+      MovieList: [],
+      displayName: req.user ? req.user.displayName : '',
+      error: 'Error on Server'
+    });
+  }
+});
+
+/* Create Operation */
+router.get('/add', requireAuth, async (req, res, next) => {
+  try {
+    res.render('movies/add', {
+      title: 'Add movie',
+      displayName: req.user ? req.user.displayName : ''
+    });
+  } catch (err) {
+    console.error(err);
+    res.render('movies/list', {
+      title: 'Movies',
+      MovieList: [],
+      displayName: req.user ? req.user.displayName : '',
+      error: 'Error on Server'
+    });
+  }
+});
+
+router.post('/add', requireAuth, async (req, res, next) => {
+  try {
+    let newMovie = new movie({
+      title: req.body.title,
+      director: req.body.director,
+      releaseYear: req.body.releaseYear,
+      description: req.body.description,
+      userId: req.user._id
+    });
+    await movie.create(newMovie);
+    res.redirect('/');
+  } catch (err) {
+    console.error(err);
+    res.render('movies/add', {
+      title: 'Add movie',
+      displayName: req.user ? req.user.displayName : '',
+      error: 'Error on Server'
+    });
+  }
+});
+
 /* Update Operation */
-router.post('/edit/:id', async(req,res,next)=>{});
-router.get('/edit/:id', async(req,res,next)=>{});
+router.get('/edit/:id', requireAuth, async (req, res, next) => {});
+router.post('/edit/:id', requireAuth, async (req, res, next) => {});
+
 /* Delete Operation */
-router.get('/delete/:id', async(req,res,next)=>{});
+router.get('/delete/:id', requireAuth, async (req, res, next) => {});
 
 module.exports = router;
