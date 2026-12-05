@@ -56,24 +56,25 @@ router.get('/register', (req, res) => {
 });
 
 // POST Register
-router.post('/register', (req, res) => {
-  let newUser = new User({
-    username: req.body.username,
-    email: req.body.email,
-    displayName: req.body.displayName
-  });
+router.post('/register', async (req, res) => {
+  try {
+    let newUser = new User({
+      username: req.body.username,
+      email: req.body.email,
+      displayName: req.body.displayName
+    });
 
-  User.register(newUser, req.body.password, (err) => {
-    if (err) {
-      req.flash('registerMessage', err.name === 'UserExistsError'
-        ? 'Registration Error: User already exists!'
-        : 'Registration Error');
-      return res.redirect('/register');
-    }
-    return passport.authenticate('local')(req, res, () => {
+    await User.register(newUser, req.body.password);
+
+    passport.authenticate('local')(req, res, () => {
       res.redirect('/');
     });
-  });
+  } catch (err) {
+    req.flash('registerMessage', err.name === 'UserExistsError'
+      ? 'Registration Error: User already exists!'
+      : 'Registration Error');
+    return res.redirect('/register');
+  }
 });
 
 // GET Logout

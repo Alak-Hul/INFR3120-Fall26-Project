@@ -3,6 +3,9 @@
         <img src="/content/logo.png" alt="MovieTrack logo" height="40" class="me-2">
         MovieTrack
     </a>
+    <% if (typeof displayName === 'string' && displayName) { %>
+        <h3>Welcome, <%= displayName %>!</h3>
+    <% } %>
     <ul class="navbar-nav ms-auto">
         <li class="nav-item"><a class="nav-link" href="/">Movies</a></li>
         <li class="nav-item"><a class="nav-link" href="/add">Add movies</a></li>
