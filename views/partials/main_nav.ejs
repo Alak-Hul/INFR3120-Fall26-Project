@@ -6,8 +6,17 @@
     <% if (typeof displayName === 'string' && displayName) { %>
         <h3>Welcome, <%= displayName %>!</h3>
     <% } %>
-    <ul class="navbar-nav ms-auto">
+    <ul class="navbar-nav ms-auto align-items-center">
         <li class="nav-item"><a class="nav-link" href="/">Movies</a></li>
         <li class="nav-item"><a class="nav-link" href="/add">Add movies</a></li>
+        <% if (typeof displayName === 'string' && displayName) { %>
+            <li class="nav-item ms-2">
+                <a class="btn btn-outline-light btn-sm" href="/logout">Logout</a>
+            </li>
+        <% } else { %>
+            <li class="nav-item ms-2">
+                <a class="btn btn-outline-light btn-sm" href="/login">Login</a>
+            </li>
+        <% } %>
     </ul>
 </nav>

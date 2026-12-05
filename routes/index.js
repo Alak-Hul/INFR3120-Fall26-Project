@@ -88,10 +88,11 @@ router.get('/logout', (req, res, next) => {
 /* Read Operation */
 router.get('/', requireAuth, async (req, res, next) => {
   try {
-    let dbQuery = {};
+    let dbQuery = { userId: req.user._id };
 
     if (req.query.searchQuery) {
       dbQuery.title = { $regex: req.query.searchQuery, $options: 'i' };
+
     }
 
     if (req.user) dbQuery.userId = req.user._id;
@@ -152,11 +153,35 @@ router.post('/add', requireAuth, async (req, res, next) => {
   }
 });
 
-/* Update Operation */
-router.get('/edit/:id', requireAuth, async (req, res, next) => {});
-router.post('/edit/:id', requireAuth, async (req, res, next) => {});
+/* Update Opertation */
+router.get('/edit/completed/:id', async (req, res, next) => {
+  //this updates the status of an assingment though a toggle, allowing this operation to be used as a "mark as complete" and "mark as incomplete"
+  try {
+        const assignment = await Assignment.findById(req.params.id);
 
+        if (assignment) {
+            assignment.status = assignment.status === 'Completed' ? 'Incomplete' : 'Completed';
+            await assignment.save();
+        }
+
+        res.redirect('/list');
+    } catch (err) {
+    console.error(err);
+    res.redirect('/list');
+    }
+});
 /* Delete Operation */
-router.get('/delete/:id', requireAuth, async (req, res, next) => {});
-
+router.get('/delete/:id', async (req, res, next) => {
+    try {
+        await Assignment.findByIdAndDelete(req.params.id);
+        res.redirect('/list');
+    } catch (err) {
+        console.error(err);
+        res.render('index', {
+            title: 'Error',
+            assignments: [],
+            error: 'Error deleting assignment'
+        });
+    }
+});
 module.exports = router;
