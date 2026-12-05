@@ -8,6 +8,6 @@ const UserSchema = new mongoose.Schema({
     googleId: { type: String } // Only needed if you add Google OAuth
 }, { collection: 'users' });
 
-UserSchema.plugin(passportLocalMongoose);
+UserSchema.plugin(passportLocalMongoose.default || passportLocalMongoose);
 
 module.exports = mongoose.model('User', UserSchema);

@@ -85,7 +85,7 @@ router.get('/logout', (req, res, next) => {
 });
 
 /* Read Operation */
-router.get('/', async (req, res, next) => {
+router.get('/', requireAuth, async (req, res, next) => {
   try {
     let dbQuery = {};
 
