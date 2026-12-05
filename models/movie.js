@@ -20,6 +20,11 @@ const movieSchema = new mongoose.Schema({
     addedAt: {
         type: Date,
         default: Date.now
+    },
+    userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+        required: true
     }
 });
 

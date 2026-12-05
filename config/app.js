@@ -1,3 +1,9 @@
+require('dotenv').config();
+let session = require('express-session');
+let passport = require('passport');
+let flash = require('connect-flash');
+let User = require('../models/user');
+
 var createError = require('http-errors');
 var express = require('express');
 var path = require('path');
@@ -47,5 +53,19 @@ app.use(function(err, req, res, next) {
   res.status(err.status || 500);
   res.render('error');
 });
+
+app.use(session({
+  secret: process.env.SESSION_SECRET,
+  saveUninitialized: false,
+  resave: false
+}));
+
+app.use(flash());
+app.use(passport.initialize());
+app.use(passport.session());
+
+passport.use(User.createStrategy());
+passport.serializeUser(User.serializeUser());
+passport.deserializeUser(User.deserializeUser());
 
 module.exports = app;
