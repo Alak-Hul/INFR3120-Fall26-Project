@@ -1,8 +1,37 @@
-body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+:root {
+  --brand-blue: #3b4cf0;    /* approximate: pick exact values from your logo with an eyedropper */
+  --brand-violet: #b05cf5;
+  --ink: #1f2140;
+  --page: #f6f6fb;
+  --radius: 10px;
 }
 
-a {
-  color: #00B7FF;
+body {
+  font-family: 'Nunito Sans', sans-serif;
+  background: var(--page);
+  color: var(--ink);
 }
+h1, h2, h3 { font-family: 'Outfit', sans-serif; font-weight: 600; }
+
+/* Navbar uses the logo's gradient */
+.site-nav { background: linear-gradient(90deg, var(--brand-blue), var(--brand-violet)); }
+.site-nav .navbar-brand { color: #fff; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 1.4rem; }
+.site-nav h3 { color: #fff; font-size: 1.1rem; margin: 0 0 0 1rem; }
+
+/* Breathing room */
+main.container { padding-top: 1rem; padding-bottom: 3rem; }
+
+/* Buttons */
+.btn { border-radius: var(--radius); padding: .5rem 1.1rem; }
+.btn-primary { background: var(--brand-blue); border-color: var(--brand-blue); }
+.btn-primary:hover { background: #2f3ed0; border-color: #2f3ed0; }
+
+/* Table sits in a rounded white panel */
+.table-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 12px rgba(31,33,64,.08); }
+.table-card .table { margin-bottom: 0; }
+.table thead th { background: #ecebfb; color: var(--ink); }
+
+/* Forms */
+.form-card { background: #fff; padding: 2rem; border-radius: 14px; box-shadow: 0 2px 12px rgba(31,33,64,.08); }
+.form-control { border-radius: var(--radius); }
+.form-control:focus { border-color: var(--brand-blue); box-shadow: 0 0 0 .2rem rgba(59,76,240,.2); }
