@@ -4,7 +4,7 @@
 <main class="container">
     <!--Message Area-->
     <% if(message.length > 0) {%>
-        <div class="alter alter-danger">
+        <div class="alert alert-danger">
             <%= message %>
         </div>
     <% } %>
@@ -14,7 +14,7 @@
             <form method="post" autocomplete="off">
                 <fieldset class="form-group">
                     <!--username,password,displayName,email-->
-                    <label for="username"></label>
+                    <label for="username">Username:</label>
                     <input type="text" class="form-control"
                     name="username" 
                     placeholder="Enter the username"
@@ -22,7 +22,7 @@
                 </fieldset>
                 <fieldset class="form-group">
                     <!--username,password,displayName,email-->
-                    <label for="password"></label>
+                    <label for="password">Password:</label>
                     <input type="password" class="form-control"
                     name="password" 
                     placeholder="Enter the password"
@@ -30,7 +30,7 @@
                 </fieldset>
                 <fieldset class="form-group">
                     <!--username,password,displayName,email-->
-                    <label for="email"></label>
+                    <label for="email">Email:</label>
                     <input type="email" class="form-control"
                     name="email" 
                     placeholder="Enter the email"
@@ -38,20 +38,15 @@
                 </fieldset>
                 <fieldset class="form-group">
                     <!--username,password,displayName,email-->
-                    <label for="displayName">
+                    <label for="displayName">Display name:</label>
                     <input type="text" class="form-control"
                     name="displayName" 
                     placeholder="Enter the displayName"
                     id="displayName" required>
                 </fieldset>
-                <fieldset class="form-group text-right">
-                    <input type="submit" class="btn btn-success"
-                    value="Register">
-                    <a href="/">
-                    <input type="button" class="btn btn-warning"
-                    value="Cancel">
-                    </a>
-                    
+                <fieldset class="form-group mt-4 d-flex gap-2">
+                    <input type="submit" class="btn btn-success flex-fill" value="Register">
+                    <a href="/" class="btn btn-warning flex-fill">Cancel</a>    
                 </fieldset>
             </form>
         </div>
