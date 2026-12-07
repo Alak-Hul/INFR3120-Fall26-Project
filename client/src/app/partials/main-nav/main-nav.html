@@ -1,0 +1,22 @@
+<nav class="navbar navbar-expand bg-primary border-bottom px-3 mv-4">
+    <a class="navbar-brand d-flex align-items-center" href="/">
+        <img src="/content/logo.png" alt="MovieTrack logo" height="40" class="me-2">
+        MovieTrack
+    </a>
+    @if (displayName) {
+        <h3>Welcome, {{ displayName }}!</h3>
+    }
+    <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item"><a class="nav-link" href="/">Movies</a></li>
+        <li class="nav-item"><a class="nav-link" href="/add">Add movies</a></li>
+        @if (displayName) {
+            <li class="nav-item ms-2">
+                <a class="btn btn-outline-light btn-sm" href="/logout">Logout</a>
+            </li>
+        } @else {
+            <li class="nav-item ms-2">
+                <a class="btn btn-outline-light btn-sm" href="/login">Login</a>
+            </li>
+        }
+    </ul>
+</nav>
