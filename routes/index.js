@@ -97,7 +97,7 @@ router.get('/', requireAuth, async (req, res, next) => {
 
     if (req.user) dbQuery.userId = req.user._id;
 
-    const MovieList = await movie.find(dbQuery).sort({ stats: 1, title: 1 });
+    const MovieList = await movie.find(dbQuery);
     res.render('movies/list', {
       title: 'Movies',
       MovieList: MovieList,
@@ -154,7 +154,7 @@ router.post('/add', requireAuth, async (req, res, next) => {
 });
 
 /* Update Opertation */
-router.get('/edit/completed/:id', async (req, res, next) => {
+router.get('/edit/completed/:id', requireAuth,  async (req, res, next) => {
   //this updates the status of an movie though a toggle, allowing this operation to be used as a "mark as watched" and "mark as  unwatched"
   try {
         const selectedMovie = await movie.findById(req.params.id);
@@ -172,7 +172,7 @@ router.get('/edit/completed/:id', async (req, res, next) => {
     }
 });
 /* Delete Operation */
-router.get('/delete/:id', async (req, res, next) => {
+router.get('/delete/:id', requireAuth, async (req, res, next) => {
     try {
         await movie.findByIdAndDelete(req.params.id);
         res.redirect('/');
