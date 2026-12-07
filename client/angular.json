@@ -25,7 +25,10 @@
               }
             ],
             "styles": [
-              "src/styles.css"
+              "src/content/styles.css"
+            ],
+            "scripts":[
+              "src/script/app.js"
             ],
             "server": "src/main.server.ts",
             "outputMode": "server",
